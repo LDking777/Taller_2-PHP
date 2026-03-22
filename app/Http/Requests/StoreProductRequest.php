@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreProductRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return True; // Cambia esto según tus necesidades de autorización
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+{
+    return [
+        'product_name' => 'required|string|max:255',
+        'product_price' => 'required|numeric|min:0',
+        'product_stock' => 'required|integer|min:0',
+        // Puedes agregar más reglas según tu migración
+    ];
+ }
+}
